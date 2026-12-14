@@ -1,0 +1,13 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="BD relacional y logical" id="D38C9473-288B-F4B2-2DD1-6528F6B7CC39" version="3.5">
+<createdBy>Gamers</createdBy>
+<createdTime>2026-12-14 23:03:21 UTC</createdTime>
+<ownerDesignName>BD relacional y logical</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>D38C9473-288B-F4B2-2DD1-6528F6B7CC39</designId>
+<usedDesignStorageDescriptors>
+<designDescr class="oracle.dbtools.crest.model.design.Design$DesignStorageDesc" id="0E46BB26-49CD-521C-C6AD-AC393527C80C">
+<designStoragePath>E:\fitcontrol_mysql</designStoragePath>
+</designDescr>
+</usedDesignStorageDescriptors>
+</OSDM_Design>

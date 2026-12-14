@@ -1,0 +1,29 @@
+/* Hoja de estilos de FitControl (se aplica en todas las vistas) */
+
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background-color: #f4f6f8;
+}
+
+.button {
+    -fx-background-color: #0f7cef;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+}
+
+.button:hover {
+    -fx-background-color: #0d47a1;
+}
+
+.button:disabled {
+    -fx-background-color: #b0bec5;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #1565c0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}

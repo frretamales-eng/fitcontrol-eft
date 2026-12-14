@@ -1,0 +1,83 @@
+FITCONTROL - PROYECTO EFT (DSY1102)
+===================================
+
+Ejecución: clase cl.duoc.fitcontrol.Launcher (o mvn javafx:run).
+Antes de ejecutar: correr scripts/fitcontrol_mysql.sql en MySQL y revisar
+usuario y clave en conexion/ConexionBD.
+
+
+BASE DE DATOS EN XAMPP (MariaDB 10.11)
+-------------------------------------
+1. Encienda MySQL en el Panel de Control de XAMPP.
+2. Abra http://localhost/phpmyadmin e importe scripts/fitcontrol_mysql.sql
+   (pestaña Importar). También puede pegar el script en la pestaña SQL.
+3. El script crea la base fitcontrol con las tablas tipo_plan, socio y plan,
+   el catálogo de tipos y tres socios de prueba.
+4. Conexión de ejemplo de XAMPP: localhost:3306, usuario root, clave vacía.
+   Si su instalación usa clave, escríbala en conexion/ConexionBD.
+5. Si el puerto de MySQL no es 3306, cámbielo en la URL de ConexionBD.
+
+
+ESTRUCTURA
+----------
+cl.duoc.fitcontrol
+  Launcher, App              Inicio de la aplicación.
+  model/                     Plan, PlanPresencial, PlanOnline, Socio, Estado, Renovable.
+  dao/                       PlanDAO y SocioDAO (interfaces), PlanJdbcDAO y SocioJdbcDAO
+                             (implementación JDBC MySQL), PersistenciaException.
+  conexion/ConexionBD        Datos de conexión (URL, USUARIO, CLAVE).
+  controller/MainController  Ventana principal: búsqueda, tabla, estados, renovar, eliminar.
+  controller/PlanFormController  Ventana secundaria: registrar y editar planes.
+resources/cl/duoc/fitcontrol/view
+  main-view.fxml             Ventana principal.
+  plan-form-view.fxml        Formulario (ventana secundaria).
+  style.css                  Hoja de estilos usada en todas las vistas.
+pom.xml                      Dependencias JavaFX y conector JDBC de MySQL.
+scripts/fitcontrol_mysql.sql Crea la base de datos fitcontrol y sus tablas.
+
+
+MODELO
+------
+Plan (abstracta)
+  String getCodigo()                  PLN-### (no se puede modificar).
+  String getNombrePlan() / setNombrePlan(String)   Entre 3 y 60 caracteres, solo letras.
+  int getMesesDuracion() / setMesesDuracion(int)   Entre 1 y 24.
+  double getCuotaBase() / setCuotaBase(double)     Mayor que cero.
+  Estado getEstado() / setEstado(Estado)           Registrado, Activo, Suspendido, Vencido.
+  LocalDate getFechaInicio() / setFechaInicio(...)  Null mientras está Registrado.
+  Socio getSocio() / setSocio(Socio)
+  String getTipo()                    "PlanPresencial" o "PlanOnline".
+  double calcularCostoTotal()         Costo del plan, en pesos.
+  Los set lanzan IllegalArgumentException con un mensaje si el dato es inválido.
+
+PlanPresencial extends Plan implements Renovable
+  Datos propios: recargoCasillero (0 a 50.000), sedeAcceso (Central, Norte, Sur).
+  Costo: (cuotaBase * mesesDuracion) + recargoCasillero.
+
+PlanOnline extends Plan implements Renovable
+  Datos propios: cantidadClasesVivo (1 a 60), plataforma (Zoom, Meet, AppPropia).
+  Costo: (cuotaBase * mesesDuracion) - (cantidadClasesVivo * 200), mínimo una cuotaBase.
+
+Renovable (interfaz)
+  double calcularDescuentoRenovacion()   10 % del costo total.
+  boolean puedeRenovar()                 Solo planes Activo o Vencido.
+  void renovar()
+
+Socio (entidad relacionada; un socio puede tener varios planes)
+  rut (formato 12345678-5, dígito verificador módulo 11), nombreCompleto, correo.
+
+Regla de negocio R2: un socio puede tener como máximo 3 planes vigentes
+(Registrado, Activo o Suspendido); los Vencidos no cuentan.
+
+
+ACCESO A DATOS
+--------------
+PlanDAO (interfaz)
+  List<Plan> obtenerTodos()       Todos los planes, cada uno como PlanPresencial o PlanOnline.
+  void insertar(Plan x)           Guarda un plan nuevo.
+  void actualizar(Plan x)         Modifica el plan con el mismo código.
+  void eliminar(String codigo)    Elimina el plan con ese código.
+SocioDAO (interfaz)
+  List<Socio> obtenerTodos()
+  void insertar(Socio x)
+  Todas lanzan PersistenciaException si la operación no puede completarse.
