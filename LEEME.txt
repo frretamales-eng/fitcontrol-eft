@@ -50,7 +50,7 @@ Plan (abstracta)
   double calcularCostoTotal()         Costo del plan, en pesos.
   Los set lanzan IllegalArgumentException con un mensaje si el dato es invalido.
  
-PlanPresencial extends Plan implements Renovable.
+PlanPresencial extends Plan implements Renovable
   Datos propios: recargoCasillero (0 a 50.000), sedeAcceso (Central, Norte, Sur).
   Costo: (cuotaBase * mesesDuracion) + recargoCasillero.
 
