@@ -2,7 +2,7 @@ FITCONTROL - PROYECTO EFT (DSY1102)
 ===================================
 
 Ejecución: clase cl.duoc.fitcontrol.Launcher (o mvn javafx:run).
-Antes de ejecutar: correr scripts/fitcontrol_mysql.sql en MySQL y revisar
+Antes de ejecutar: correr scripts/fitcontrol_mysql.sql en MySQL y revisar todo 
 usuario y clave en conexion/ConexionBD.
 
 
