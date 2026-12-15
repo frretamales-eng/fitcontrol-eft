@@ -56,7 +56,7 @@ PlanPresencial extends Plan implements Renovable
 
 PlanOnline extends Plan implements Renovable
   Datos propios: cantidadClasesVivo (1 a 60), plataforma (Zoom, Meet, AppPropia).
-  Costo: (cuotaBase * mesesDuracion) - (cantidadClasesVivo * 200), mínimo una cuotaBase.
+  Costo: (cuotaBase * mesesDuracion) - (cantidadClasesVivo * 200), minimo una cuotaBase.
 
 Renovable (interfaz)
   double calcularDescuentoRenovacion()   10 % del costo total.
@@ -66,7 +66,7 @@ Renovable (interfaz)
 Socio (entidad relacionada; un socio puede tener varios planes)
   rut (formato 12345678-5, dígito verificador módulo 11), nombreCompleto, correo.
 
-Regla de negocio R2: un socio puede tener como máximo 3 planes vigentes
+Regla de negocio R2: un socio puede tener como maximo 3 planes vigentes
 (Registrado, Activo o Suspendido); los Vencidos no cuentan.
 
 
