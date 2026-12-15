@@ -40,15 +40,15 @@ MODELO
 ------
 Plan (abstracta)
   String getCodigo()                  PLN-### (no se puede modificar).
-  String getNombrePlan() / setNombrePlan(String)   Entre 3 y 60 caracteres, solo letras.
+  String getNombrePlan() / setNombrePlan(String)   Entre 3 y 60 caracteres, Solo letras.
   int getMesesDuracion() / setMesesDuracion(int)   Entre 1 y 24.
   double getCuotaBase() / setCuotaBase(double)     Mayor que cero.
   Estado getEstado() / setEstado(Estado)           Registrado, Activo, Suspendido, Vencido.
-  LocalDate getFechaInicio() / setFechaInicio(...)  Null mientras está Registrado.
+  LocalDate getFechaInicio() / setFechaInicio(...)  Null mientras esta Registrado.
   Socio getSocio() / setSocio(Socio)
   String getTipo()                    "PlanPresencial" o "PlanOnline".
   double calcularCostoTotal()         Costo del plan, en pesos.
-  Los set lanzan IllegalArgumentException con un mensaje si el dato es inválido.
+  Los set lanzan IllegalArgumentException con un mensaje si el dato es invalido.
 
 PlanPresencial extends Plan implements Renovable
   Datos propios: recargoCasillero (0 a 50.000), sedeAcceso (Central, Norte, Sur).
@@ -63,8 +63,8 @@ Renovable (interfaz)
   boolean puedeRenovar()                 Solo planes Activo o Vencido.
   void renovar()
 
-Socio (entidad relacionada; un socio puede tener varios planes)
-  rut (formato 12345678-5, dígito verificador módulo 11), nombreCompleto, correo.
+Socio (entidad relacionada; Un socio puede tener varios planes)
+  rut (formato 12345678-5, digito verificador modulo 11), nombreCompleto, correo.
 
 Regla de negocio R2: un socio puede tener como maximo 3 planes vigentes
 (Registrado, Activo o Suspendido); los Vencidos no cuentan.
